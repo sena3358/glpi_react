@@ -1,0 +1,122 @@
+{
+  "fichier1": {
+    "Item_Type": [
+      {
+        "valeur_csv": "Computer",
+        "valeur_import": "Computer"
+      },
+      {
+        "valeur_csv": "Monitor",
+        "valeur_import": "Monitor"
+      },
+      {
+        "valeur_csv": "Printer",
+        "valeur_import": "Printer"
+      },
+      {
+        "valeur_csv": "Phone",
+        "valeur_import": "Phone"
+      },
+      {
+        "valeur_csv": "NetworkEquipment",
+        "valeur_import": "NetworkEquipment"
+      },
+      {
+        "valeur_csv": "Peripheral",
+        "valeur_import": "Peripheral"
+      },
+      {
+        "valeur_csv": "Enclosure",
+        "valeur_import": "Enclosure"
+      },
+      {
+        "valeur_csv": "PDU",
+        "valeur_import": "PDU"
+      },
+      {
+        "valeur_csv": "PassiveDCEquipment",
+        "valeur_import": "PassiveDCEquipment"
+      },
+      {
+        "valeur_csv": "Cable",
+        "valeur_import": "Cable"
+      },
+      {
+        "valeur_csv": "Socket",
+        "valeur_import": "Socket"
+      },
+      {
+        "valeur_csv": "Appliance",
+        "valeur_import": "Appliance"
+      },
+      {
+        "valeur_csv": "Software",
+        "valeur_import": "Software"
+      },
+      {
+        "valeur_csv": "SoftwareLicense",
+        "valeur_import": "SoftwareLicense"
+      },
+      {
+        "valeur_csv": "Certificate",
+        "valeur_import": "Certificate"
+      },
+      {
+        "valeur_csv": "Rack",
+        "valeur_import": "Rack"
+      }
+    ]
+  },
+  "fichier2": {
+    "Priority": [
+      {
+        "valeur_csv": "Very Low",
+        "valeur_import": 1
+      },
+      {
+        "valeur_csv": "Low",
+        "valeur_import": 2
+      },
+      {
+        "valeur_csv": "Medium",
+        "valeur_import": 3
+      },
+      {
+        "valeur_csv": "High",
+        "valeur_import": 4
+      },
+      {
+        "valeur_csv": "Very High",
+        "valeur_import": 5
+      },
+      {
+        "valeur_csv": "Major",
+        "valeur_import": 6
+      }
+    ],
+    "Status": [
+      {
+        "valeur_csv": "New",
+        "valeur_import": 1
+      },
+      {
+        "valeur_csv": "In Progress (assigned)",
+        "valeur_import": 2
+      },
+      {
+        "valeur_csv": "Closed",
+        "valeur_import": 6
+      }
+    ],
+    "Type": [
+      {
+        "valeur_csv": "Incident",
+        "valeur_import": 1
+      },
+      {
+        "valeur_csv": "Request",
+        "valeur_import": 2
+      }
+    ]
+  }
+}

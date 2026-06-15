@@ -1,0 +1,213 @@
+/* ============================================================
+   SIDEBAR REDESIGN – Premium Glassmorphism for Back-Office
+   ============================================================ */
+
+.bo-sidebar {
+  width: 320px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 24px;
+  z-index: 1000;
+  border-right: 1px solid var(--bo-glass-border);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+/* ── Brand ─────────────────────────────────────────────────── */
+.bo-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 56px;
+  padding: 0 8px;
+}
+
+.bo-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.2);
+}
+
+.bo-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.bo-brand-text .main {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.bo-brand-text .sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bo-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+/* ── Navigation ─────────────────────────────────────────────── */
+.bo-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bo-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bo-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  text-decoration: none;
+  color: var(--bo-text-muted);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+}
+
+.bo-nav-link .icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.7;
+  transition: transform 0.2s;
+}
+
+.bo-nav-link .icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bo-nav-link:hover {
+  background: var(--bo-glass);
+  color: var(--bo-text-main);
+  border-color: var(--bo-glass-border);
+}
+
+.bo-nav-link:hover .icon {
+  transform: translateX(2px);
+  opacity: 1;
+}
+
+.bo-nav-link.active {
+  background: var(--bo-accent-primary);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.bo-nav-link.active .icon {
+  opacity: 1;
+}
+
+.bo-nav-divider {
+  height: 1px;
+  background: var(--bo-glass-border);
+  margin: 8px 0;
+}
+
+/* ── Footer / Logout ────────────────────────────────────────── */
+.bo-footer {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.bo-logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.1);
+  border-radius: 12px;
+  color: var(--bo-accent-red);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bo-logout-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bo-logout-btn:hover {
+  background: var(--bo-accent-red);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.2);
+}
+
+/* ── Mobile Logic ──────────────────────────────────────────── */
+.nav-mobile-toggle-bo {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 2000;
+  width: 48px;
+  height: 48px;
+  background: var(--bo-surface);
+  border: 1px solid var(--bo-glass-border);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  padding: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.nav-mobile-toggle-bo .bar {
+  width: 18px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+@media (max-width: 992px) {
+  .bo-sidebar {
+    position: fixed;
+    left: -100%;
+    transform: none;
+  }
+  
+  .bo-sidebar.nav-open {
+    left: 0;
+  }
+  
+  .nav-mobile-toggle-bo {
+    display: flex;
+  }
+  
+  .nav-mobile-toggle-bo.open .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-mobile-toggle-bo.open .bar:nth-child(2) { opacity: 0; }
+  .nav-mobile-toggle-bo.open .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}

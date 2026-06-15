@@ -1,0 +1,143 @@
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { ExportService } from '../utils/exportUtils';
+import { ApiService } from '../services/ApiService';
+
+interface Product {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  reference: string;
+}
+
+interface Customer {
+  id: string;
+  email: string;
+  firstname: string;
+  lastname: string;
+  secure_key: string;
+  passwd?: string;
+  orderCount: number;
+}
+
+const getCustomers = async ():
+Promise<Customer[]> => {
+   const data = await ApiService.getAll('customers','display=[id,email,firstname,lastname,secure_key,passwd]');
+   const customers = data?.customers?.customer;
+   if (!customers) return [];
+   const customerList= Array.isArray(customers)?customers : [customers];
+
+   for (const customer of customerList) {
+    const count = await getCountOrderByIdCustomers(customer.id);
+    customer.orderCount = count;
+   }
+
+   return customerList;
+}
+
+const getCountOrderByIdCustomers = async (id_customer: string):
+Promise<number> =>{
+  const data = await ApiService.getAll('orders',`filter[id_customer]=${id_customer}&display=[id]`);
+  const orders = data?.orders?.order;
+  
+  if(!orders){return 0}
+  // Compter correctement le nombre d'éléments dans le tableau renvoyé par PrestaShop
+  return Array.isArray(orders) ? orders.length : 1;
+}
+
+
+
+const TestPage: React.FC = () => {
+  const [realCustomers, setRealCustomers] = useState<Customer[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Charger les clients de l'API au chargement du composant
+  useEffect(() => {
+    const loadData = async () => {
+      setLoading(true);
+      try {
+        const data = await getCustomers();
+        setRealCustomers(data);
+        console.log(data)
+      } catch (error) {
+        console.error("Erreur lors du chargement des clients:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, []);
+
+  // Déclaration de produits fictifs pour pouvoir tester l'exportation
+  const products: Product[] = [
+    { id: '1', name: 'Cafetière Espresso Premium', category: 'Électroménager', price: 89.99, reference: 'CAF-89-ESP' },
+    { id: '2', name: 'Mug Thermos Double Paroi', category: 'Cuisine', price: 19.50, reference: 'MUG-TH-19' },
+    { id: '3', name: 'Café Arabica Bio grains 1kg', category: 'Épicerie', price: 24.90, reference: 'CAF-BIO-1KG' },
+  ];
+
+
+
+  // 1. Initialiser useLocation
+  const location = useLocation();
+
+  const handleExportCSV = () => {
+    ExportService.exportToCSV<Product>({
+      data: products,
+      filename: 'export_produits',
+      columns: [
+        { key: 'reference', label: 'Référence' },
+        { key: 'name', label: 'Nom du Produit' },
+        { key: 'category', label: 'Catégorie' },
+        { key: 'price', label: 'Prix TTC (€)' }
+      ]
+    });
+  };
+
+  const handleExportJSON = () => {
+    ExportService.exportToJSON(products, 'export_produits');
+  };
+
+  const handleExportCustomersCSV = () => {
+    ExportService.exportToCSV<Customer>({
+      data: realCustomers,
+      filename: 'export_clients_api',
+      columns: [
+        { key: 'id', label: 'ID Client' },
+        { key: 'firstname', label: 'Prénom' },
+        { key: 'lastname', label: 'Nom du Client' },
+        { key: 'email', label: 'Adresse E-mail' },
+        { key: 'orderCount', label: 'Nombre de Commandes' } // <--- AJOUTÉ ICI !
+      ]
+    });
+  };
+
+  // 2. Extraire les données de location.state
+  // Note pour TypeScript : location.state étant typé comme 'unknown', 
+  // on utilise "as any" suivi d'une valeur de repli (|| {}) si l'utilisateur arrive directement sur la page sans passer par la page de départ.
+  const { nom, role, token } = (location.state as any) || { nom: '', role: 'visiteur', token: '' };
+
+  // 3. Utiliser ces valeurs (par exemple, pour initialiser un état local useState)
+  const [userNom, setUserNom] = useState(nom);
+
+  return (
+    <>
+      <div style={{ padding: '20px', fontFamily: 'Inter, sans-serif' }}>
+        <h1>Bienvenue {userNom}</h1>
+        <p>Votre rôle est : {role}</p>
+        
+        <div style={{ display: 'flex', gap: '15px', marginTop: '20px' }}>
+          <button onClick={handleExportCSV} className="btn-export" style={{ padding: '10px 20px', cursor: 'pointer' }}>
+            Exporter Produits en CSV
+          </button>
+          
+          <button onClick={handleExportCustomersCSV} className="btn-export" style={{ padding: '10px 20px', cursor: 'pointer', background: '#22c55e', color: 'white', border: 'none', borderRadius: '4px' }} disabled={loading}>
+            {loading ? 'Chargement des clients...' : `Exporter ${realCustomers.length} Clients en CSV`}
+          </button>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default TestPage;

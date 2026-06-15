@@ -1,0 +1,42 @@
+# Étape 1 : L'Assistance (ITSM) et l'Activité
+/Assistance/Ticket
+/Assistance/Problem
+/Assistance/Change
+/Management/Contract
+
+# Étape 2 : Le Parc Informatique (Assets principaux)
+/Assets/Computer
+/Assets/Monitor
+/Assets/NetworkEquipment
+/Assets/Peripheral
+/Assets/Printer
+/Assets/Phone
+/Assets/Software
+/Assets/Socket
+/Assets/Pdu
+
+# Étape 3 : Assets Legacy (types non-disponibles dans l'API moderne)
+legacy:/Pdu
+legacy:/Enclosure
+legacy:/Rack
+legacy:/PassiveDCEquipment
+legacy:/Cable
+legacy:/SoftwareLicense
+legacy:/Certificate
+legacy:/Appliance
+
+# Étape 4 : Documents et gestion
+/Management/Document
+
+# Étape 5 : Les Éléments de structure (Fournisseurs et Lieux)
+/Management/Supplier
+/Management/Budget
+/Dropdowns/Location
+/Dropdowns/Manufacturer
+
+# Étape 6 : Les Utilisateurs et les Groupes
+/Administration/Group
+/Administration/User
+
+# Étape 7 : Les Entités secondaires
+/Administration/Entity

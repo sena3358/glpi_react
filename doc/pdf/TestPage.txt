@@ -1,0 +1,138 @@
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { PdfService } from '../utils/pdfUtils';
+import { ApiService } from '../services/ApiService';
+
+interface Product {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  reference: string;
+}
+
+interface Customer {
+  id: string;
+  email: string;
+  firstname: string;
+  lastname: string;
+  secure_key: string;
+  passwd?: string;
+  orderCount: number;
+}
+
+const getCustomers = async ():
+Promise<Customer[]> => {
+   const data = await ApiService.getAll('customers','display=[id,email,firstname,lastname,secure_key,passwd]');
+   const customers = data?.customers?.customer;
+   if (!customers) return [];
+   const customerList= Array.isArray(customers)?customers : [customers];
+
+   for (const customer of customerList) {
+    const count = await getCountOrderByIdCustomers(customer.id);
+    customer.orderCount = count;
+   }
+
+   return customerList;
+}
+
+const getCountOrderByIdCustomers = async (id_customer: string):
+Promise<number> =>{
+  const data = await ApiService.getAll('orders',`filter[id_customer]=${id_customer}&display=[id]`);
+  const orders = data?.orders?.order;
+  
+  if(!orders){return 0}
+  // Compter correctement le nombre d'éléments dans le tableau renvoyé par PrestaShop
+  return Array.isArray(orders) ? orders.length : 1;
+}
+
+const TestPage: React.FC = () => {
+  const [realCustomers, setRealCustomers] = useState<Customer[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Charger les clients de l'API au chargement du composant
+  useEffect(() => {
+    const loadData = async () => {
+      setLoading(true);
+      try {
+        const data = await getCustomers();
+        setRealCustomers(data);
+        console.log(data);
+      } catch (error) {
+        console.error("Erreur lors du chargement des clients:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, []);
+
+  // Déclaration de produits fictifs pour pouvoir tester l'exportation PDF
+  const products: Product[] = [
+    { id: '1', name: 'Cafetière Espresso Premium', category: 'Électroménager', price: 89.99, reference: 'CAF-89-ESP' },
+    { id: '2', name: 'Mug Thermos Double Paroi', category: 'Cuisine', price: 19.50, reference: 'MUG-TH-19' },
+    { id: '3', name: 'Café Arabica Bio grains 1kg', category: 'Épicerie', price: 24.90, reference: 'CAF-BIO-1KG' },
+  ];
+
+  // 1. Initialiser useLocation
+  const location = useLocation();
+
+  const handleExportProductsPDF = () => {
+    PdfService.exportToPDF<Product>({
+      data: products,
+      filename: 'export_produits_catalogue',
+      title: 'Catalogue Général des Produits',
+      columns: [
+        { key: 'reference', label: 'Référence' },
+        { key: 'name', label: 'Nom du Produit' },
+        { key: 'category', label: 'Catégorie' },
+        { key: 'price', label: 'Prix TTC (€)' }
+      ],
+      themeColor: '#1e3a8a' // Bleu foncé corporatif
+    });
+  };
+
+  const handleExportCustomersPDF = () => {
+    PdfService.exportToPDF<Customer>({
+      data: realCustomers,
+      filename: 'export_clients_fiche',
+      title: 'Liste des Clients PrestaShop',
+      columns: [
+        { key: 'id', label: 'ID' },
+        { key: 'firstname', label: 'Prénom' },
+        { key: 'lastname', label: 'Nom du Client' },
+        { key: 'email', label: 'Adresse E-mail' },
+        { key: 'orderCount', label: 'Nombre de Commandes' }
+      ],
+      orientation: 'landscape', // Format paysage pour plus de confort de lecture
+      themeColor: '#0f766e' // Couleur sarcelle/teal élégante
+    });
+  };
+
+  // 2. Extraire les données de location.state
+  const { nom, role, token } = (location.state as any) || { nom: '', role: 'visiteur', token: '' };
+
+  // 3. Utiliser ces valeurs
+  const [userNom, setUserNom] = useState(nom);
+
+  return (
+    <>
+      <div style={{ padding: '20px', fontFamily: 'Inter, sans-serif' }}>
+        <h1>Bienvenue {userNom}</h1>
+        <p>Votre rôle est : {role}</p>
+        
+        <div style={{ display: 'flex', gap: '15px', marginTop: '20px' }}>
+          <button onClick={handleExportProductsPDF} className="btn-pdf-export" style={{ padding: '10px 20px', cursor: 'pointer', background: '#1e3a8a', color: 'white', border: 'none', borderRadius: '4px' }}>
+            Exporter Produits en PDF
+          </button>
+          
+          <button onClick={handleExportCustomersPDF} className="btn-pdf-export" style={{ padding: '10px 20px', cursor: 'pointer', background: '#0f766e', color: 'white', border: 'none', borderRadius: '4px' }} disabled={loading}>
+            {loading ? 'Chargement des clients...' : `Exporter ${realCustomers.length} Clients en PDF`}
+          </button>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default TestPage;

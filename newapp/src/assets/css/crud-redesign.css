@@ -1,0 +1,189 @@
+/* ============================================================
+   CRUD REDESIGN – Glassmorphic Tables and Forms
+   ============================================================ */
+
+.crud-redesign {
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* ── Page Header ───────────────────────────────────────────── */
+.crud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.crud-header h2 {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn-bo-primary {
+  background: var(--bo-accent-primary);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.btn-bo-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn-bo-secondary {
+  background: var(--bo-surface);
+  border: 1px solid var(--bo-glass-border);
+  color: var(--bo-text-main);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-bo-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-bo-action {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--bo-glass-border);
+  color: var(--bo-text-muted);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-bo-action:hover {
+  background: var(--bo-glass);
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn-bo-danger {
+  color: var(--bo-accent-red);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.btn-bo-danger:hover {
+  background: var(--bo-accent-red);
+  color: #fff;
+  border-color: var(--bo-accent-red);
+}
+
+/* ── Table Container ────────────────────────────────────────── */
+.crud-table-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--bo-glass-border);
+  background: var(--bo-surface);
+  backdrop-filter: var(--bo-blur);
+}
+
+.crud-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.crud-table th {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 18px 24px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--bo-text-muted);
+}
+
+.crud-table td {
+  padding: 18px 24px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--bo-glass-border);
+}
+
+.crud-table tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ── Form Redesign ──────────────────────────────────────────── */
+.crud-form-card {
+  padding: 40px;
+  border-radius: 24px;
+}
+
+.bo-form-group {
+  margin-bottom: 24px;
+}
+
+.bo-form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--bo-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.bo-input {
+  width: 100%;
+  background: var(--bo-surface);
+  border: 1px solid var(--bo-glass-border);
+  padding: 14px 18px;
+  border-radius: 14px;
+  color: var(--bo-text-main);
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.bo-input:focus {
+  border-color: var(--bo-accent-primary);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.bo-input-color-wrap {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.bo-color-picker {
+  width: 64px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--bo-glass-border);
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bo-form-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+/* ── Status Badges ─────────────────────────────────────────── */
+.bo-badge {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+}

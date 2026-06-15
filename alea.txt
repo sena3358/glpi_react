@@ -1,0 +1,6 @@
+Page misy cout:
+- cout total des tickets par type item
+
+Ticket clos afaka averina : Rehefa averina in progresse dia misy bouton annulation.
+dia mila fafana ilay cout ao @ SQlite farany.
+Misy choix iray reouverture : misy champ en pourcentage (ex:10 dia misy cout de reuverture de 10% an'ilay farany)

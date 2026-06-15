@@ -1,0 +1,123 @@
+{
+  "fichier1": {
+    "label": "Matériels",
+    "columns": [
+      "Name",
+      "Status",
+      "Location",
+      "Manufacturer",
+      "Item_Type",
+      "Model",
+      "Inventory_Number",
+      "User"
+    ],
+    "types": {
+      "Name": "string",
+      "Status": "string",
+      "Location": "string",
+      "Manufacturer": "string",
+      "Item_Type": "string",
+      "Model": "string",
+      "Inventory_Number": "string",
+      "User": "string"
+    },
+    "nullable": {
+      "Name": false,
+      "Status": true,
+      "Location": true,
+      "Manufacturer": true,
+      "Item_Type": false,
+      "Model": true,
+      "Inventory_Number": true,
+      "User": true
+    },
+    "unique": {
+      "Name": false,
+      "Status": false,
+      "Location": false,
+      "Manufacturer": false,
+      "Item_Type": false,
+      "Model": false,
+      "Inventory_Number": false,
+      "User": false
+    }
+  },
+  "fichier2": {
+    "label": "Tickets",
+    "columns": [
+      "Ref_Ticket",
+      "Date",
+      "Heure",
+      "Type",
+      "Titre",
+      "Description",
+      "Status",
+      "Priority",
+      "Items"
+    ],
+    "types": {
+      "Ref_Ticket": "string",
+      "Date": "date",
+      "Heure": "string",
+      "Type": "string",
+      "Titre": "string",
+      "Description": "string",
+      "Status": "string",
+      "Priority": "string",
+      "Items": "string"
+    },
+    "nullable": {
+      "Ref_Ticket": false,
+      "Date": false,
+      "Heure": false,
+      "Type": false,
+      "Titre": false,
+      "Description": true,
+      "Status": false,
+      "Priority": false,
+      "Items": true
+    },
+    "unique": {
+      "Ref_Ticket": true,
+      "Date": false,
+      "Heure": false,
+      "Type": false,
+      "Titre": false,
+      "Description": false,
+      "Status": false,
+      "Priority": false,
+      "Items": false
+    }
+  },
+  "fichier3": {
+    "label": "Coûts de Tickets",
+    "columns": [
+      "Num_Ticket",
+      "Duration_second",
+      "Time_Cost",
+      "Fixed_Cost"
+    ],
+    "types": {
+      "Num_Ticket": "string",
+      "Duration_second": "number",
+      "Time_Cost": "number",
+      "Fixed_Cost": "number"
+    },
+    "nullable": {
+      "Num_Ticket": false,
+      "Duration_second": true,
+      "Time_Cost": true,
+      "Fixed_Cost": true
+    },
+    "unique": {
+      "Num_Ticket": false,
+      "Duration_second": false,
+      "Time_Cost": false,
+      "Fixed_Cost": false
+    }
+  },
+  "fichier4": {
+    "label": "Images (ZIP)",
+    "type": "zip"
+  }
+}

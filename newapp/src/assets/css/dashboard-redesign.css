@@ -1,0 +1,236 @@
+/* ============================================================
+   DASHBOARD REDESIGN – Glassmorphism & Vibrant Metrics
+   ============================================================ */
+
+.dashboard-redesign {
+  padding: 0;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+.db-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.db-title h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.db-title p {
+  color: var(--bo-text-muted);
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+/* ── Filter Bar ────────────────────────────────────────────── */
+.db-filters {
+  display: flex;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 16px;
+}
+
+.db-input-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--bo-glass-border);
+  border-radius: 12px;
+  padding: 4px 12px;
+}
+
+.db-input-group label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--bo-text-muted);
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+.db-input-group input {
+  background: transparent;
+  border: none;
+  color: var(--bo-text-main);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+
+.db-btn-primary {
+  background: var(--bo-accent-primary);
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.db-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+/* ── Top Metrics ────────────────────────────────────────────── */
+.db-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.db-metric-card {
+  padding: 32px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.db-metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  transform: translate(30%, -30%);
+}
+
+.m-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.m-value {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.m-subtext {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* ── Content Grid ───────────────────────────────────────────── */
+.db-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+}
+
+.db-card {
+  padding: 32px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.db-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.db-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-card-icon svg { width: 24px; height: 24px; color: #fff; }
+
+.db-card-title h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* ── Inventory List ─────────────────────────────────────────── */
+.db-inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.db-inv-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--bo-glass-border);
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.db-inv-item:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-4px);
+}
+
+.db-inv-label { font-size: 11px; font-weight: 700; color: var(--bo-text-muted); display: block; margin-bottom: 4px; }
+.db-inv-value { font-size: 20px; font-weight: 900; }
+
+/* ── Table Redesign ─────────────────────────────────────────── */
+.db-table-container {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--bo-glass-border);
+}
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.db-table th {
+  background: rgba(255,255,255,0.05);
+  padding: 18px 24px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--bo-text-muted);
+}
+
+.db-table td {
+  padding: 18px 24px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--bo-glass-border);
+}
+
+.db-table tr:hover { background: var(--bo-glass); }
+
+.type-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ── Resp ─────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .db-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .db-metrics-grid { grid-template-columns: 1fr; }
+}
